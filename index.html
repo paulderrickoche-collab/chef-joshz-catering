@@ -129,7 +129,7 @@ const header=$(".header"),progress=$("#progress");
 function updatePlateTilt(){
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const viewportMid=window.innerHeight/2;
-$(".plate-image-wrap").forEach(wrap=>{
+Array.from(document.querySelectorAll(".plate-image-wrap")).forEach(wrap=>{
 const rect=wrap.getBoundingClientRect();
 const distance=(rect.top+rect.height/2-viewportMid)/Math.max(viewportMid,1);
 const tiltX=Math.max(-1,Math.min(1,distance))*-7;
@@ -154,7 +154,7 @@ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(ent
 $$(".reveal").forEach(element=>{element.classList.add("pending");observer.observe(element)});
 }else{$(".reveal").forEach(element=>element.classList.add("visible"))}
 }catch(error){console.warn("Scroll reveal unavailable",error);$(".reveal").forEach(element=>element.classList.add("visible"))}
-const counters=$(".stat strong[data-count]");
+const counters=Array.from(document.querySelectorAll(".stat strong[data-count]"));
 function finishCounter(element){element.textContent=element.dataset.finalText}
 function animateCounter(element){
 if(element.dataset.counted==="true")return;
